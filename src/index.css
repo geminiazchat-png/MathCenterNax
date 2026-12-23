@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f0f9ff;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth animated background gradient canvas */
+@keyframes skyShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-animated-sky {
+  background: linear-gradient(
+    125deg,
+    #f0f9ff 0%,
+    #ffffff 22%,
+    #e0f2fe 46%,
+    #eef2ff 68%,
+    #ecfeff 84%,
+    #f0f9ff 100%
+  );
+  background-size: 320% 320%;
+  animation: skyShift 18s ease-in-out infinite;
+}
+
+/* Floating luminous orbs */
+@keyframes orbFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(48px, -34px, 0) scale(1.08); }
+  66% { transform: translate3d(-26px, 28px, 0) scale(0.95); }
+}
+
+@keyframes orbFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(-52px, 32px, 0) scale(1.1); }
+  75% { transform: translate3d(34px, -24px, 0) scale(0.92); }
+}
+
+@keyframes orbFloatC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(36px, 42px, 0) scale(1.12) rotate(12deg); }
+}
+
+.animate-orb-a { animation: orbFloatA 16s ease-in-out infinite; }
+.animate-orb-b { animation: orbFloatB 19s ease-in-out infinite; }
+.animate-orb-c { animation: orbFloatC 22s ease-in-out infinite; }
+
+/* Drifting math symbols */
+@keyframes mathDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: var(--sym-opacity, 0.25);
+  }
+  25% {
+    transform: translate3d(18px, -28px, 0) rotate(10deg) scale(1.08);
+    opacity: calc(var(--sym-opacity, 0.25) + 0.14);
+  }
+  50% {
+    transform: translate3d(-14px, -52px, 0) rotate(-8deg) scale(0.96);
+    opacity: var(--sym-opacity, 0.25);
+  }
+  75% {
+    transform: translate3d(20px, -22px, 0) rotate(6deg) scale(1.06);
+    opacity: calc(var(--sym-opacity, 0.25) + 0.1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: var(--sym-opacity, 0.25);
+  }
+}
+
+.animate-math-drift {
+  animation: mathDrift var(--drift-duration, 12s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+/* Traveling grid pulses */
+@keyframes pulseSweepX {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.7; }
+  100% { transform: translateX(100vw); opacity: 0; }
+}
+
+@keyframes pulseSweepY {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.animate-sweep-x {
+  animation: pulseSweepX 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-sweep-y {
+  animation: pulseSweepY 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Slow geometric rotations */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverseSlow {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-slow { animation: spinSlow 28s linear infinite; }
+.animate-spin-reverse-slow { animation: spinReverseSlow 22s linear infinite; }
+
+/* Animated flowing wave path */
+@keyframes waveDash {
+  from { stroke-dashoffset: 640; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-wave-dash {
+  stroke-dasharray: 120 40;
+  animation: waveDash 8s linear infinite;
+}
+
+/* Animated shifting gradient border for hero card */
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-border {
+  background: linear-gradient(
+    120deg,
+    #38bdf8,
+    #0284c7,
+    #6366f1,
+    #14b8a6,
+    #0ea5e9,
+    #38bdf8
+  );
+  background-size: 300% 300%;
+  animation: borderFlow 6s ease infinite;
+}
+
+/* Animated gradient text */
+.text-gradient-flow {
+  background: linear-gradient(
+    105deg,
+    #0369a1 0%,
+    #0284c7 22%,
+    #0ea5e9 40%,
+    #4f46e5 62%,
+    #0d9488 82%,
+    #0369a1 100%
+  );
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: borderFlow 7s linear infinite;
+}
+
+/* Shimmer sweep on buttons */
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: shimmerSweep 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Smooth entrance animations */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-100 { animation-delay: 80ms; }
+.delay-200 { animation-delay: 160ms; }
+.delay-300 { animation-delay: 240ms; }
+.delay-400 { animation-delay: 320ms; }
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-7px); }
+  36% { transform: translateX(7px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  90% { transform: translateX(-2px); }
+}
+
+.animate-shake {
+  animation: shakeX 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+@keyframes warningBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.08) rotate(-4deg); }
+  50% { transform: scale(1.04) rotate(4deg); }
+  75% { transform: scale(1.08) rotate(-2deg); }
+}
+
+.animate-warning-bounce {
+  animation: warningBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes ringExpand {
+  0% { transform: scale(0.85); opacity: 0.65; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+.animate-ring-expand {
+  animation: ringExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Confetti math particles */
+@keyframes confettiFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1.15) rotate(var(--rot));
+  }
+}
+
+.animate-confetti-fly {
+  animation: confettiFly var(--dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slide-down accordion */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft focus rings */
+.input-math-focus:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16), 0 8px 20px -12px rgba(2, 132, 199, 0.35);
+}
+
+/* Coordinate grid overlay */
+.math-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(14, 165, 233, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.085) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-animated-sky,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-orb-c,
+  .animate-math-drift,
+  .animate-sweep-x,
+  .animate-sweep-y,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-wave-dash,
+  .animated-gradient-border,
+  .text-gradient-flow,
+  .btn-shimmer::after,
+  .animate-float-gentle,
+  .animate-warning-bounce,
+  .animate-ring-expand {
+    animation: none !important;
+  }
+}

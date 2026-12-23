@@ -1,0 +1,6 @@
+{
+  "name": "AynurMath Support",
+  "description": "Riyaziyyat hazırlığı üzrə müəllimə Aynur Əhmədova üçün animasiyalı dəstək və şifrə dəyişdirmə mərkəzi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
